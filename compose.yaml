@@ -1,7 +1,6 @@
 name: asa-crm
 
 services:
-
     postgres:
         image: postgres:17-alpine
         container_name: asa-crm-postgres
@@ -14,13 +13,13 @@ services:
             TZ: Asia/Tehran
 
         ports:
-            - "127.0.0.1:5433:5432"
+            - '127.0.0.1:5433:5432'
 
         volumes:
             - postgres_data:/var/lib/postgresql/data
 
         healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U asa_crm -d asa_crm"]
+            test: ['CMD-SHELL', 'pg_isready -U asa_crm -d asa_crm']
             interval: 10s
             timeout: 5s
             retries: 5
@@ -31,7 +30,7 @@ services:
         restart: unless-stopped
 
         ports:
-            - "127.0.0.1:6380:6379"
+            - '127.0.0.1:6380:6379'
 
         command: redis-server --appendonly yes
 
@@ -39,7 +38,7 @@ services:
             - redis_data:/data
 
         healthcheck:
-            test: ["CMD", "redis-cli", "ping"]
+            test: ['CMD', 'redis-cli', 'ping']
             interval: 10s
             timeout: 5s
             retries: 5

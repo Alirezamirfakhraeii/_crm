@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -33,7 +34,7 @@ test('profile information can be updated', function () {
     expect($user->email_verified_at)->toBeNull();
 });
 
-test('email is stored in lowercase so the user can still log in', function () {
+test('email is stored in lowercase and username login still works', function () {
     $user = User::factory()->create();
 
     $this
@@ -49,9 +50,9 @@ test('email is stored in lowercase so the user can still log in', function () {
     $this->post(route('logout'));
 
     $this->post(route('login.store'), [
-        'email' => 'Test@Example.com',
+        'username' => $user->username,
         'password' => 'password',
-    ]);
+    ])->assertSessionHasNoErrors();
 
     $this->assertAuthenticatedAs($user);
 });
@@ -91,36 +92,24 @@ test('email verification status is unchanged when the email address is unchanged
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });
 
-test('user can delete their account', function () {
-    $user = User::factory()->create();
-
-    $response = $this
-        ->actingAs($user)
-        ->delete(route('profile.destroy'), [
-            'password' => 'password',
-        ]);
-
-    $response
-        ->assertSessionHasNoErrors()
-        ->assertRedirect(route('home'));
-
-    $this->assertGuest();
-    expect($user->fresh())->toBeNull();
+test('account deletion route is disabled', function () {
+    expect(
+        Route::has('profile.destroy')
+    )->toBeFalse();
 });
 
-test('correct password must be provided to delete account', function () {
+test('users can not delete their own account', function () {
     $user = User::factory()->create();
 
-    $response = $this
-        ->actingAs($user)
-        ->from(route('profile.edit'))
-        ->delete(route('profile.destroy'), [
-            'password' => 'wrong-password',
-        ]);
+    $this->actingAs($user)
+        ->delete(route('profile.edit'), [
+            'password' => 'password',
+        ])
+        ->assertStatus(405);
 
-    $response
-        ->assertSessionHasErrors('password')
-        ->assertRedirect(route('profile.edit'));
+    $this->assertDatabaseHas('users', [
+        'id' => $user->id,
+    ]);
 
-    expect($user->fresh())->not->toBeNull();
+    $this->assertAuthenticatedAs($user);
 });
