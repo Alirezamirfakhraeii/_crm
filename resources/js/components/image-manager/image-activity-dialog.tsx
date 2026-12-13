@@ -1,0 +1,12 @@
+import { useEffect, useState } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { imageManagerApi } from '@/lib/image-manager/api';
+import { formatPersianDate, getErrorMessage } from '@/lib/image-manager/utils';
+import type { PaginatedResponse, ProductImage, ProductImageActivity } from '@/types/image-manager';
+import { LibraryPagination } from './library-pagination';
+const labels:Record<string,string>={code:'کد',file_name:'نام فایل',original_name:'نام اولیه',original_size:'حجم اولیه (بایت)',optimized_size:'حجم نهایی (بایت)',width:'عرض',height:'ارتفاع',status:'وضعیت',checksum:'شناسه صحت فایل'};
+export function ImageActivityDialog({image,onClose}:{image:ProductImage;onClose:()=>void}) {
+    const [page,setPage]=useState(1);const [data,setData]=useState<PaginatedResponse<ProductImageActivity>|null>(null);const [error,setError]=useState('');const [loading,setLoading]=useState(true);
+    useEffect(()=>{let active=true;void imageManagerApi.getActivities(image.uuid,page).then(result=>{if(active)setData(result);}).catch((e:unknown)=>{if(active)setError(getErrorMessage(e));}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[image.uuid,page]);
+    return <Dialog open onOpenChange={open=>{if(!open)onClose();}}><DialogContent dir="rtl" className="max-h-[85vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>تاریخچه تغییرات</DialogTitle><DialogDescription dir="ltr">{image.file_name}</DialogDescription></DialogHeader>{loading?<p>در حال دریافت تاریخچه...</p>:error?<p role="alert" className="text-red-600">{error}</p>:data?.data.length===0?<p>فعالیتی ثبت نشده است.</p>:data?.data.map(activity=><article key={activity.id} className="space-y-2 rounded-xl border p-3"><strong>{activity.action_label}</strong><p className="text-xs text-muted-foreground">{activity.user??'سیستم'} · {formatPersianDate(activity.created_at)}</p>{Array.from(new Set([...Object.keys(activity.old_values),...Object.keys(activity.new_values)])).map(key=><div key={key} className="grid grid-cols-3 gap-2 break-all text-xs"><span>{labels[key]??key}</span><span dir="auto" className="text-muted-foreground">{String(activity.old_values[key]??'—')}</span><span dir="auto">{String(activity.new_values[key]??'—')}</span></div>)}</article>)}{data&&!error&&<LibraryPagination meta={data.meta} disabled={loading} onPage={value=>{setLoading(true);setError('');setPage(value);}}/>}</DialogContent></Dialog>;
+}

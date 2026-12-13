@@ -29,6 +29,27 @@ return [
     */
 
     'disks' => [
+        'image_staging' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/image-manager/staging'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
+        'image_library' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/product-images'),
+            'url' => env('APP_URL') . '/storage/product-images',
+            'visibility' => 'public',
+            'throw' => true,
+        ],
+
+        'image_archive' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/image-manager/archive'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
 
         'local' => [
             'driver' => 'local',
@@ -41,7 +62,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => rtrim((string)env('APP_URL', 'http://localhost'), '/') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
@@ -60,6 +81,33 @@ return [
             'report' => false,
         ],
 
+        'product_ftp' => [
+            'driver' => 'verified-ftps',
+            'writes_enabled' => env('PRODUCT_FTP_WRITES_ENABLED', false),
+
+            'host' => env('PRODUCT_FTP_HOST'),
+
+            'username' => env('PRODUCT_FTP_USERNAME'),
+
+            'password' => env('PRODUCT_FTP_PASSWORD'),
+
+            'port' => (int) env('PRODUCT_FTP_PORT', 21),
+
+            'root' => env('PRODUCT_FTP_ROOT', '/'),
+
+            'passive' => env('PRODUCT_FTP_PASSIVE', true),
+
+            'ssl' => env('PRODUCT_FTP_TLS', true),
+
+            'timeout' => (int) env('PRODUCT_FTP_TIMEOUT', 30),
+
+            'url' => env('PRODUCT_IMAGE_PUBLIC_URL'),
+
+            'visibility' => 'public',
+
+            'throw' => true,
+        ],
+
     ],
 
     /*
@@ -76,5 +124,7 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],
+
+
 
 ];
