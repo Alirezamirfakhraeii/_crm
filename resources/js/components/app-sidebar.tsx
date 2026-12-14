@@ -6,6 +6,7 @@ import {
     Database,
     FileSpreadsheet,
     History,
+    Images,
     LayoutGrid,
     Package,
     Settings,
@@ -16,6 +17,8 @@ import {
     Wallet,
     Warehouse,
 } from 'lucide-react';
+
+import type { LucideIcon } from 'lucide-react';
 
 import { NavUser } from '@/components/nav-user';
 
@@ -31,9 +34,16 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 
+import { useCurrentUrl } from '@/hooks/use-current-url';
+
 import { dashboard } from '@/routes';
 import { edit } from '@/routes/profile';
-import { useCurrentUrl } from '@/hooks/use-current-url';
+
+/*
+|--------------------------------------------------------------------------
+| Types
+|--------------------------------------------------------------------------
+*/
 
 type SidebarPageProps = {
     capabilities?: {
@@ -41,34 +51,178 @@ type SidebarPageProps = {
     };
 };
 
-const groups = [
+interface SidebarNavigationItem {
+    title: string;
+    icon: LucideIcon;
+    href?: string;
+}
+
+interface SidebarNavigationGroup {
+    title: string;
+    items: SidebarNavigationItem[];
+}
+
+/*
+|--------------------------------------------------------------------------
+| Organization Navigation
+|--------------------------------------------------------------------------
+*/
+
+const groups: SidebarNavigationGroup[] = [
     {
         title: 'بازرگانی',
         items: [
-            { title: 'مشتریان', icon: Users },
-            { title: 'فروش و سفارشات', icon: ShoppingCart },
-            { title: 'محصولات', icon: Package },
-            { title: 'انبار و موجودی', icon: Warehouse },
-            { title: 'امور مالی', icon: Wallet },
+            {
+                title: 'مشتریان',
+                icon: Users,
+            },
+            {
+                title: 'فروش و سفارشات',
+                icon: ShoppingCart,
+            },
+            {
+                title: 'محصولات',
+                icon: Package,
+            },
+            {
+                title: 'انبار و موجودی',
+                icon: Warehouse,
+            },
+            {
+                title: 'امور مالی',
+                icon: Wallet,
+            },
         ],
     },
     {
         title: 'مدیریت سازمان',
         items: [
-            { title: 'شعب', icon: Building2 },
-            { title: 'کاربران و دسترسی‌ها', icon: ShieldCheck },
-            { title: 'گزارش‌ها و تحلیل‌ها', icon: BarChart3 },
-            { title: 'اهداف و شاخص‌ها', icon: Target },
+            {
+                title: 'شعب',
+                icon: Building2,
+            },
+            {
+                title: 'کاربران و دسترسی‌ها',
+                icon: ShieldCheck,
+            },
+            {
+                title: 'گزارش‌ها و تحلیل‌ها',
+                icon: BarChart3,
+            },
+            {
+                title: 'اهداف و شاخص‌ها',
+                icon: Target,
+            },
         ],
     },
     {
         title: 'سیستم',
         items: [
-            { title: 'یکپارچه‌سازی هلو', icon: Database },
-            { title: 'تاریخچه فعالیت‌ها', icon: History },
+            {
+                title: 'یکپارچه‌سازی هلو',
+                icon: Database,
+            },
+            {
+                title: 'تاریخچه فعالیت‌ها',
+                icon: History,
+            },
         ],
     },
 ];
+
+/*
+|--------------------------------------------------------------------------
+| Navigation Item
+|--------------------------------------------------------------------------
+*/
+
+function NavigationItem({
+                            item,
+                        }: {
+    item: SidebarNavigationItem;
+}) {
+    const { isCurrentUrl } = useCurrentUrl();
+
+    const Icon = item.icon;
+
+    if (item.href) {
+        return (
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    asChild
+                    tooltip={item.title}
+                    isActive={isCurrentUrl(item.href)}
+                    className="h-10"
+                >
+                    <Link href={item.href}>
+                        <Icon />
+
+                        <span>{item.title}</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        );
+    }
+
+    return (
+        <SidebarMenuItem>
+            <SidebarMenuButton
+                disabled
+                aria-disabled="true"
+                tabIndex={-1}
+                tooltip={`${item.title} — به‌زودی`}
+                className="h-9"
+            >
+                <Icon />
+
+                <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    <span className="truncate">
+                        {item.title}
+                    </span>
+
+                    <span className="shrink-0 text-[10px]">
+                        به‌زودی
+                    </span>
+                </span>
+            </SidebarMenuButton>
+        </SidebarMenuItem>
+    );
+}
+
+/*
+|--------------------------------------------------------------------------
+| Navigation Group
+|--------------------------------------------------------------------------
+*/
+
+function NavigationGroup({
+                             group,
+                         }: {
+    group: SidebarNavigationGroup;
+}) {
+    return (
+        <SidebarGroup>
+            <SidebarGroupLabel>
+                {group.title}
+            </SidebarGroupLabel>
+
+            <SidebarMenu>
+                {group.items.map((item) => (
+                    <NavigationItem
+                        key={item.title}
+                        item={item}
+                    />
+                ))}
+            </SidebarMenu>
+        </SidebarGroup>
+    );
+}
+
+/*
+|--------------------------------------------------------------------------
+| Application Sidebar
+|--------------------------------------------------------------------------
+*/
 
 export function AppSidebar() {
     const { isCurrentUrl } = useCurrentUrl();
@@ -78,6 +232,28 @@ export function AppSidebar() {
 
     const canAccessExcelPriceUpdater =
         capabilities?.excelPriceUpdater === true;
+
+    const toolsGroup: SidebarNavigationGroup = {
+        title: 'ابزارهای کاربردی',
+        items: [
+            {
+                title: 'مدیریت تصاویر',
+                href: '/image-manager',
+                icon: Images,
+            },
+        ],
+    };
+
+    const exclusiveToolsGroup: SidebarNavigationGroup = {
+        title: 'ابزارهای اختصاصی',
+        items: [
+            {
+                title: 'به‌روزرسانی قیمت محصولات',
+                href: '/tools/excel-prices',
+                icon: FileSpreadsheet,
+            },
+        ],
+    };
 
     return (
         <Sidebar
@@ -100,8 +276,8 @@ export function AppSidebar() {
                                     آ
                                 </span>
 
-                                <span className="flex min-w-0 flex-col gap-1">
-                                    <span className="w-45 rounded px-2 py-1">
+                                <span className="flex min-w-0 flex-1 flex-col gap-1">
+                                    <span className="w-full max-w-45 rounded px-2 py-1">
                                         <img
                                             src="/assets/images/brand/logo-asa.png"
                                             alt="آسا"
@@ -109,7 +285,7 @@ export function AppSidebar() {
                                         />
                                     </span>
 
-                                    <span className="block w-full text-center text-xs text-slate-300">
+                                    <span className="block w-full truncate text-center text-xs text-slate-300">
                                         سامانه مدیریت سازمانی
                                     </span>
                                 </span>
@@ -132,12 +308,15 @@ export function AppSidebar() {
                         <SidebarMenuItem>
                             <SidebarMenuButton
                                 asChild
-                                isActive={isCurrentUrl(dashboard())}
+                                isActive={isCurrentUrl(
+                                    dashboard(),
+                                )}
                                 tooltip="داشبورد"
                                 className="h-10"
                             >
                                 <Link href={dashboard()}>
                                     <LayoutGrid />
+
                                     <span>داشبورد</span>
                                 </Link>
                             </SidebarMenuButton>
@@ -145,68 +324,25 @@ export function AppSidebar() {
                     </SidebarMenu>
                 </SidebarGroup>
 
+                {/* General Tools */}
+
+                <NavigationGroup group={toolsGroup} />
+
                 {/* Exclusive Tools */}
 
                 {canAccessExcelPriceUpdater && (
-                    <SidebarGroup>
-                        <SidebarGroupLabel>
-                            ابزارهای اختصاصی
-                        </SidebarGroupLabel>
-
-                        <SidebarMenu>
-                            <SidebarMenuItem>
-                                <SidebarMenuButton
-                                    asChild
-                                    tooltip="بروزرسانی قیمت محصولات"
-                                    isActive={isCurrentUrl('/tools/excel-prices')}
-                                    className="h-10"
-                                >
-                                    <Link href="/tools/excel-prices">
-                                        <FileSpreadsheet />
-
-                                        <span>
-                            بروزرسانی قیمت محصولات
-                        </span>
-                                    </Link>
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
-                        </SidebarMenu>
-                    </SidebarGroup>
+                    <NavigationGroup
+                        group={exclusiveToolsGroup}
+                    />
                 )}
 
                 {/* Organization Modules */}
 
                 {groups.map((group) => (
-                    <SidebarGroup key={group.title}>
-                        <SidebarGroupLabel>
-                            {group.title}
-                        </SidebarGroupLabel>
-
-                        <SidebarMenu>
-                            {group.items.map((item) => (
-                                <SidebarMenuItem key={item.title}>
-                                    <SidebarMenuButton
-                                        aria-disabled="true"
-                                        tabIndex={-1}
-                                        tooltip={`${item.title} — به‌زودی`}
-                                        className="h-9"
-                                    >
-                                        <item.icon />
-
-                                        <span className="flex flex-1 items-center justify-between gap-1">
-                                            <span>
-                                                {item.title}
-                                            </span>
-
-                                            <span className="text-[10px]">
-                                                به‌زودی
-                                            </span>
-                                        </span>
-                                    </SidebarMenuButton>
-                                </SidebarMenuItem>
-                            ))}
-                        </SidebarMenu>
-                    </SidebarGroup>
+                    <NavigationGroup
+                        key={group.title}
+                        group={group}
+                    />
                 ))}
 
                 {/* Account Settings */}
@@ -218,10 +354,14 @@ export function AppSidebar() {
                                 asChild
                                 tooltip="تنظیمات حساب"
                                 isActive={isCurrentUrl(edit())}
+                                className="h-10"
                             >
                                 <Link href={edit()}>
                                     <Settings />
-                                    <span>تنظیمات حساب</span>
+
+                                    <span>
+                                        تنظیمات حساب
+                                    </span>
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>
@@ -229,6 +369,8 @@ export function AppSidebar() {
                 </SidebarGroup>
 
             </SidebarContent>
+
+            {/* User Profile */}
 
             <SidebarFooter className="border-t border-sidebar-border">
                 <NavUser />
