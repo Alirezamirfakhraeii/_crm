@@ -1,0 +1,248 @@
+{
+  "system": "demo",
+  "instance_key": "asa-inventory-demo",
+  "connection_name": "آزمایشی (غیرواقعی)",
+  "captured_at": "2025-12-01T10:00:00+03:30",
+  "full_snapshot": true,
+  "stock_warehouse_codes": [
+    "demo-adl",
+    "demo-almas",
+    "demo-noor"
+  ],
+  "price_reference_warehouse_code": "demo-almas",
+  "mainGroup": [
+    {
+      "ErpCode": "demo-adl",
+      "Name": "نمونه عدل"
+    },
+    {
+      "ErpCode": "demo-almas",
+      "Name": "نمونه الماس"
+    },
+    {
+      "ErpCode": "demo-noor",
+      "Name": "نمونه نور"
+    }
+  ],
+  "sideGroup": [
+    {
+      "ErpCode": "demo-adl-category",
+      "Name": "کالای آزمایشی",
+      "MainErpCode": "demo-adl"
+    },
+    {
+      "ErpCode": "demo-almas-category",
+      "Name": "کالای آزمایشی",
+      "MainErpCode": "demo-almas"
+    },
+    {
+      "ErpCode": "demo-noor-category",
+      "Name": "کالای آزمایشی",
+      "MainErpCode": "demo-noor"
+    }
+  ],
+  "productsByWarehouse": {
+    "demo-adl": [
+      {
+        "ArticleId": 100,
+        "ErpCode": "demo-adl-100",
+        "Code": "DEMO-1001",
+        "Name": "میوه‌خوری نمونه",
+        "MainGroupErpCode": "demo-adl",
+        "SideGroupErpCode": "demo-adl-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 12,
+        "SellPrice": "51700000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 110,
+        "ErpCode": "demo-adl-110",
+        "Code": "DEMO-1002",
+        "Name": "شیرینی‌خوری نمونه",
+        "MainGroupErpCode": "demo-adl",
+        "SideGroupErpCode": "demo-adl-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 0,
+        "SellPrice": "39200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 120,
+        "ErpCode": "demo-adl-120",
+        "Code": "DEMO-1003",
+        "Name": "شکلات‌خوری نمونه",
+        "MainGroupErpCode": "demo-adl",
+        "SideGroupErpCode": "demo-adl-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": null,
+        "SellPrice": "29200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 130,
+        "ErpCode": "demo-adl-130",
+        "Code": "DEMO-1004",
+        "Name": "آجیل‌خوری نمونه",
+        "MainGroupErpCode": "demo-adl",
+        "SideGroupErpCode": "demo-adl-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 8,
+        "SellPrice": "53700000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 999,
+        "ErpCode": "demo-adl-999",
+        "Code": "DEMO-1004",
+        "Name": "آجیل‌خوری نمونه (رکورد دوم)",
+        "MainGroupErpCode": "demo-adl",
+        "SideGroupErpCode": "demo-adl-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 3,
+        "SellPrice": "53700000",
+        "IsActive": true,
+        "service": false
+      }
+    ],
+    "demo-almas": [
+      {
+        "ArticleId": 101,
+        "ErpCode": "demo-almas-101",
+        "Code": "DEMO-1001",
+        "Name": "میوه‌خوری نمونه",
+        "MainGroupErpCode": "demo-almas",
+        "SideGroupErpCode": "demo-almas-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 4,
+        "SellPrice": "51700000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 111,
+        "ErpCode": "demo-almas-111",
+        "Code": "DEMO-1002",
+        "Name": "شیرینی‌خوری نمونه",
+        "MainGroupErpCode": "demo-almas",
+        "SideGroupErpCode": "demo-almas-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 0,
+        "SellPrice": "39200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 121,
+        "ErpCode": "demo-almas-121",
+        "Code": "DEMO-1003",
+        "Name": "شکلات‌خوری نمونه",
+        "MainGroupErpCode": "demo-almas",
+        "SideGroupErpCode": "demo-almas-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 3,
+        "SellPrice": "29200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 131,
+        "ErpCode": "demo-almas-131",
+        "Code": "DEMO-1004",
+        "Name": "آجیل‌خوری نمونه",
+        "MainGroupErpCode": "demo-almas",
+        "SideGroupErpCode": "demo-almas-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 2,
+        "SellPrice": "53700000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 1000,
+        "ErpCode": "demo-almas-1000",
+        "Code": "DEMO-1005",
+        "Name": "گلدان نمونه",
+        "MainGroupErpCode": "demo-almas",
+        "SideGroupErpCode": "demo-almas-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 1,
+        "SellPrice": "12000000",
+        "IsActive": true,
+        "service": false
+      }
+    ],
+    "demo-noor": [
+      {
+        "ArticleId": 102,
+        "ErpCode": "demo-noor-102",
+        "Code": "DEMO-1001",
+        "Name": "میوه‌خوری نمونه",
+        "MainGroupErpCode": "demo-noor",
+        "SideGroupErpCode": "demo-noor-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 0,
+        "SellPrice": "51700000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 112,
+        "ErpCode": "demo-noor-112",
+        "Code": "DEMO-1002",
+        "Name": "شیرینی‌خوری نمونه",
+        "MainGroupErpCode": "demo-noor",
+        "SideGroupErpCode": "demo-noor-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 0,
+        "SellPrice": "39200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 122,
+        "ErpCode": "demo-noor-122",
+        "Code": "DEMO-1003",
+        "Name": "شکلات‌خوری نمونه",
+        "MainGroupErpCode": "demo-noor",
+        "SideGroupErpCode": "demo-noor-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 7,
+        "SellPrice": "29200000",
+        "IsActive": true,
+        "service": false
+      },
+      {
+        "ArticleId": 132,
+        "ErpCode": "demo-noor-132",
+        "Code": "DEMO-1004",
+        "Name": "آجیل‌خوری نمونه",
+        "MainGroupErpCode": "demo-noor",
+        "SideGroupErpCode": "demo-noor-category",
+        "UnitErpCode": "DEMO-unit",
+        "unitTitle": "عدد",
+        "Few": 4,
+        "SellPrice": "53700000",
+        "IsActive": true,
+        "service": false
+      }
+    ]
+  }
+}

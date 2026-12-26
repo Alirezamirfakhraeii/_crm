@@ -1,3 +1,4 @@
+/** منوی اصلی CRM؛ ماژول‌های فعال بر اساس capability کاربر لینک می‌شوند. */
 import { Link, usePage } from '@inertiajs/react';
 
 import {
@@ -48,6 +49,9 @@ import { edit } from '@/routes/profile';
 type SidebarPageProps = {
     capabilities?: {
         excelPriceUpdater: boolean;
+        inventory?: boolean;
+        customers?: boolean;
+        holooMonitor?: boolean;
     };
 };
 
@@ -151,7 +155,7 @@ function NavigationItem({
                 <SidebarMenuButton
                     asChild
                     tooltip={item.title}
-                    isActive={isCurrentUrl(item.href)}
+                    isActive={isCurrentUrl(item.href) || ((item.href === '/products' || item.href === '/customers') && isCurrentUrl(item.href + '/', undefined, true))}
                     className="h-10"
                 >
                     <Link href={item.href}>
@@ -341,7 +345,20 @@ export function AppSidebar() {
                 {groups.map((group) => (
                     <NavigationGroup
                         key={group.title}
-                        group={group}
+                        group={{
+                            ...group,
+                            items: group.items.map((item) =>
+                                item.title === 'مشتریان' && capabilities?.customers === true
+                                    ? { ...item, href: '/customers' }
+                                    : item.title === 'انبار و موجودی' && capabilities?.inventory === true
+                                    ? { ...item, href: '/inventory' }
+                                    : item.title === 'محصولات' && capabilities?.inventory === true
+                                      ? { ...item, href: '/products' }
+                                      : item.title === 'یکپارچه‌سازی هلو' && capabilities?.holooMonitor === true
+                                        ? { ...item, href: '/integrations/holoo' }
+                                        : item,
+                            ),
+                        }}
                     />
                 ))}
 

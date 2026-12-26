@@ -1,5 +1,7 @@
 <?php
 
+/** تنظیم صف‌ها؛ ASA-016 صف هلو را با مهلت مستقل اضافه می‌کند. صف تصاویر دست‌نخورده است. */
+
 return [
 
     /*
@@ -43,6 +45,16 @@ return [
     'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 180),
     'after_commit' => true,
 ],
+
+        // برای عملیات چندمرحله‌ای هلو؛ همان جدول jobs ولی صف و retry_after مستقل.
+        'holoo-monitor' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'integrations',
+            'retry_after' => 900,
+            'after_commit' => true,
+        ],
 
         'beanstalkd' => [
             'driver' => 'beanstalkd',

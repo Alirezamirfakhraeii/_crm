@@ -1,0 +1,53 @@
+/* ظاهر مستقل؛ هیچ وابستگی به قالب سایت یا کتابخانه خارجی ندارد. */
+:root{color-scheme:light;--navy:#142943;--ink:#17263a;--muted:#627185;--line:#e4e9ef;--surface:#fff;--bg:#f4f6f9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Vazirmatn Variable",Tahoma,Arial,sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.top{background:var(--navy);color:white}
+.top-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-family:Arial,Tahoma,sans-serif;font-size:23px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:10px;direction:ltr}
+.brand span{font:13px "Vazirmatn Variable",Tahoma,sans-serif;letter-spacing:0;border-left:1px solid #ffffff50;padding-left:12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:8px;font-size:13px;font-weight:700}
+.button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #86baf0;outline-offset:3px}
+.button-outline{background:#ffffff12;color:white;border-color:#ffffff45}
+.button-light{background:white;border-color:var(--line);color:var(--navy)}
+.button-primary{background:var(--navy);color:white}
+.button:hover{filter:brightness(.95)}
+.intro{padding:42px 0 23px}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.55;margin:0;font-weight:800;color:var(--navy)}
+.intro p{margin:5px 0 0;color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.search{width:min(380px,100%);flex:1 1 270px;max-width:420px}
+.search input{width:100%;height:46px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 14px;color:var(--ink)}
+#count{margin:0;margin-inline-start:auto;color:var(--muted);font-size:13px}
+#status{padding:24px;text-align:center;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{min-width:0;background:white;overflow:hidden;border:1px solid var(--line);border-radius:12px}
+.image{display:block;position:relative;aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.image img{display:block;width:100%;height:100%;object-fit:contain}
+.image.unavailable{background:#eef1f5;display:grid;place-items:center;color:var(--muted);text-align:center;padding:12px}
+.card-body{padding:12px}
+.code-label{font-size:11px;color:var(--muted);display:block}
+.code{display:block;font:700 18px/1.6 "Vazirmatn Variable",Arial,sans-serif;direction:ltr;text-align:right;overflow-wrap:anywhere;letter-spacing:.3px}
+.card-actions{display:flex;gap:6px;margin-top:12px}
+.card-actions .button{flex:1;padding:7px 4px;min-height:36px;font-size:12px;white-space:nowrap}
+.more{text-align:center;padding:28px 0}
+.footer{text-align:center;color:var(--muted);padding:16px 0 35px;font-size:12px;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:12px 20px;z-index:10;max-width:calc(100% - 30px);box-shadow:0 7px 20px #0002;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){.shell{width:calc(100% - 22px)}.top-inner{min-height:65px}.brand{font-size:20px;gap:6px}.brand span{font-size:11px;padding-left:8px}.top .button{font-size:11px;padding:7px 9px}.intro{padding:26px 0 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-body{padding:8px}.code{font-size:16px}.card-actions{flex-wrap:wrap;gap:5px;margin-top:8px}.card-actions .button{font-size:11px;flex-basis:100%}.toolbar{gap:7px}.search{max-width:none;flex-basis:100%}#count{font-size:12px}}
+.category-picker{flex:0 1 270px;min-width:170px}
+.category-picker select{width:100%;height:46px;background:#fff;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.category-picker select:focus-visible{outline:3px solid #86baf0;outline-offset:3px}
+.category-picker select:disabled{opacity:.55}
+.category-label{display:block;color:var(--muted);font-size:11px;line-height:1.75;overflow-wrap:anywhere;margin-top:3px}
+@media(max-width:520px){.category-picker{flex:1 1 160px;min-width:0}}
+
+/* نام محصول از دیتابیس عمومی سایت در کارت نمایش داده می‌شود. */
+.product-name{font-size:14px;font-weight:650;line-height:1.75;min-height:2.9em;margin:0 0 7px;overflow-wrap:anywhere;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:520px){.product-name{font-size:12px;min-height:3em}}
