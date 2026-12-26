@@ -1,5 +1,7 @@
 <?php
 
+/** داده مشترک صفحات Inertia؛ قابلیت دیدن مرکز هلو از Gate سمت سرور دریافت می‌شود. */
+
 namespace App\Http\Middleware;
 
 use App\Models\User;
@@ -32,6 +34,10 @@ class HandleInertiaRequests extends Middleware
             ],
 
             'capabilities' => [
+                // ASA-017: نمایش ماژول مشتریان فقط برای کاربر فعال.
+                'customers' => $user instanceof User && $user->can('view-customers'),
+                'holooMonitor' => $user instanceof User && $user->can('view-holoo-monitor'),
+                'inventory' => $user instanceof User && $user->can('view-inventory'),
                 'excelPriceUpdater' =>
                     $user instanceof User
                     && $user->username === 'hemat'

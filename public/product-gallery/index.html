@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142943">
+  <meta name="description" content="تصاویر محصولات آسا و کد محصول برای مشاهده و اشتراک‌گذاری">
+  <meta name="robots" content="noindex, follow">
+  <title>گالری محصولات | آسا</title>
+  <link rel="stylesheet" href="./fonts/index.css">
+  <link rel="stylesheet" href="./gallery.css?v=3">
+  <script defer src="./gallery.js?v=3"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/">ASA <span>آسا گالری</span></a>
+      <button id="share-gallery" class="button button-outline" type="button">اشتراک‌گذاری گالری</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>گالری محصولات آسا</h1>
+      <p>محصول موردنظر خود را جست‌وجو و به اشتراک بگذارید.</p>
+    </section>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">جست‌وجوی نام یا کد محصول</span>
+        <input id="query" type="search" placeholder="جست‌وجوی نام یا کد محصول" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="category-picker">
+        <span class="sr-only">دسته محصولات</span>
+        <select id="category" aria-label="دسته محصولات" disabled>
+          <option value="">همه دسته‌ها</option>
+        </select>
+      </label>
+      <button id="back" class="button button-light" type="button" hidden>همه محصولات</button>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <p id="status" role="status">در حال بارگیری تصاویر...</p>
+    <div id="grid" class="grid" aria-label="تصاویر محصولات"></div>
+    <div class="more"><button id="more" class="button button-primary" type="button" hidden>نمایش محصولات بیشتر</button></div>
+    <noscript>برای مشاهده گالری جاوااسکریپت مرورگر را فعال کنید.</noscript>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <footer class="shell footer">آسا گالری</footer>
+</body>
+</html>

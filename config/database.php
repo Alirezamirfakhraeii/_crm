@@ -64,6 +64,24 @@ return [
             ]) : [],
         ],
 
+        // اتصال اختیاری و مستقل به کاتالوگ سایت اصلی؛ هرگز اتصال پیش‌فرض CRM نیست.
+        // کاربر MySQL این اتصال باید فقط مجوز SELECT روی جداول عمومی کاتالوگ داشته باشد.
+        'gallery_site' => [
+            'driver' => 'mysql',
+            'host' => env('GALLERY_SITE_DB_HOST', '127.0.0.1'),
+            'port' => env('GALLERY_SITE_DB_PORT', '3306'),
+            'database' => env('GALLERY_SITE_DB_DATABASE'),
+            'username' => env('GALLERY_SITE_DB_USERNAME'),
+            'password' => env('GALLERY_SITE_DB_PASSWORD'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                Mysql::ATTR_SSL_CA => env('GALLERY_SITE_DB_SSL_CA'),
+            ]) : [],
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
